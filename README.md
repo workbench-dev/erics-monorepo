@@ -40,12 +40,13 @@ curl --fail http://127.0.0.1:8000/healthz
 curl --fail http://127.0.0.1:5173/api/hello
 ```
 
-Use `npx nx run db:status` to inspect PostgreSQL and `npx nx run db:stop` to stop only the database. To verify an authenticated TCP connection (not just server readiness):
+Use `npx nx run db:status` to inspect PostgreSQL and `npx nx run db:stop` to stop only the database. To verify password authentication through the published port, run `psql` from your host, not from inside the `db` container:
 
 ```sh
-docker compose exec -T db sh -c \
-  'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "SELECT 1"'
+psql -X -h 127.0.0.1 -p 5432 -U monorepo -d monorepo -W -v ON_ERROR_STOP=1 -c 'SELECT 1'
 ```
+
+Enter `POSTGRES_PASSWORD` at the prompt. If you changed `POSTGRES_USER` or `POSTGRES_DB`, use those values for `-U` and `-d`.
 
 ## Build and test
 

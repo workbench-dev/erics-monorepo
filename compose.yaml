@@ -19,6 +19,11 @@ services:
       api:
         condition: service_healthy
         restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "2", "-O", "/dev/null", "http://127.0.0.1/api/hello"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   db:
     image: postgres:17
