@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "web",
+  "targets": {
+    "dev": { "command": "npm run web:dev", "continuous": true },
+    "build": { "command": "npm run web:build", "outputs": ["{projectRoot}/dist"] },
+    "test": { "command": "npm run web:test" }
+  }
+}
