@@ -44,6 +44,7 @@
 .spa-page .spa-header { border-bottom: 1px solid #4f3a69; background: #211636; }
 .spa-page .spa-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
@@ -92,7 +93,11 @@
   border-radius: 100vw;
   color: var(--spa-aqua);
 }
-.spa-page :is(h1, h2, h3) { font-family: var(--spa-round); font-weight: 900; }
+.spa-page :is(h1, h2, h3) {
+  font-family: var(--spa-round);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
 .spa-page h1 {
   margin-top: 1rem;
   font-size: clamp(3.1rem, 7.15vw, 7rem);
@@ -125,6 +130,7 @@
   color: var(--spa-ink);
   box-shadow: 0 4px 0 #9eba44;
   font: 900 1rem/1.4 system-ui, sans-serif;
+  text-align: center;
 }
 .spa-page a.spa-button:hover { background: #f3ffa8; }
 .spa-page .spa-button:focus-visible { box-shadow: 0 0 0 4px var(--spa-ink); }
@@ -175,7 +181,7 @@
 }
 .spa-page .spa-card--sparkle { background: var(--spa-aqua); }
 .spa-page .spa-card--soak { background: var(--spa-peach); }
-.spa-page .spa-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: 1rem; }
+.spa-page .spa-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: 1rem; }
 .spa-page .spa-card-icon {
   flex: none;
   width: 4rem;
