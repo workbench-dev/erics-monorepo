@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "db",
+  "targets": {
+    "start": { "command": "docker compose up --wait db" },
+    "stop": { "command": "docker compose stop db" },
+    "status": { "command": "docker compose ps --all db" }
+  }
+}

@@ -1,0 +1,47 @@
+name: Compose smoke test
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: nx-compose-smoke
+      POSTGRES_USER: monorepo
+      POSTGRES_DB: monorepo
+      PGCONNECT_TIMEOUT: '5'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Start Compose and verify the SPA, API proxy, and database
+        shell: bash
+        run: |
+          POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          export POSTGRES_PASSWORD
+          docker compose up --build --wait --wait-timeout 120
+
+          curl -fsS --max-time 10 http://127.0.0.1:8080/ | grep -F '<title>Monorepo starter</title>'
+          curl -fsS --max-time 10 http://127.0.0.1:8080/api/hello | jq -e '.message == "Hello from FastAPI!"'
+
+          args=(-X -w -h 127.0.0.1 -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -v ON_ERROR_STOP=1 -c 'SELECT 1')
+          result=$(PGPASSWORD="$POSTGRES_PASSWORD" psql "${args[@]}")
+          test "$result" = 1
+          if error=$(PGPASSWORD=invalid-smoke-password psql "${args[@]}" 2>&1) ||
+            ! grep -Fq 'password authentication failed' <<< "$error"; then
+            echo 'Expected PostgreSQL to reject the invalid password.' >&2
+            exit 1
+          fi
+
+      - name: Show service state on failure
+        if: failure()
+        run: docker compose ps --all
+
+      - name: Shut down the test stack
+        if: always()
+        run: docker compose down --volumes

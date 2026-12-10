@@ -1,0 +1,20 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "api",
+  "targets": {
+    "dev": {
+      "command": "uv run --locked uvicorn erics_api.app:app --reload --host 127.0.0.1 --port 8000",
+      "options": { "cwd": "apps/api" },
+      "continuous": true
+    },
+    "build": {
+      "command": "uv lock --check && uv build",
+      "options": { "cwd": "apps/api" },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "test": {
+      "command": "uv run --locked pytest",
+      "options": { "cwd": "apps/api" }
+    }
+  }
+}
