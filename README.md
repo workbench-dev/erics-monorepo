@@ -55,3 +55,5 @@ npx nx run-many -t test build -p api web
 ```
 
 Builds write the Python distributions to `apps/api/dist` and the static assets to `apps/web/dist`. If you host the static assets outside the provided Docker setup, route `/api/` to FastAPI on the same origin.
+
+On pull requests, the **Compose smoke test** in GitHub Actions builds and starts the full stack, checks the SPA and API proxy, and tests PostgreSQL password authentication through the published port.
