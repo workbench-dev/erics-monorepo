@@ -26,7 +26,7 @@ jobs:
           export POSTGRES_PASSWORD
           docker compose up --build --wait --wait-timeout 120
 
-          curl -fsS --max-time 10 http://127.0.0.1:8080/ | grep -F '<title>Monorepo starter</title>'
+          curl -fsS --max-time 10 http://127.0.0.1:8080/ | grep -F "<title>Grande Spa's — Relax in another orbit</title>"
           curl -fsS --max-time 10 http://127.0.0.1:8080/api/hello | jq -e '.message == "Hello from FastAPI!"'
 
           args=(-X -w -h 127.0.0.1 -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -v ON_ERROR_STOP=1 -c 'SELECT 1')
